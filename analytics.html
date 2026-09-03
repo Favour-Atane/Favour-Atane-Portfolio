@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analytics &amp; BI — Favour Atane</title>
+<meta content="Business intelligence and data analytics projects by Favour Atane: warehouses, streaming pipelines, and stakeholder-facing reporting." name="description"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="theme-analytics"><div class="top-bar"></div>
+<nav class="site-nav">
+<a class="brand" href="index.html"><span class="mark"></span>Favour Atane</a>
+<button aria-label="Toggle navigation" class="nav-toggle" id="navToggle">Menu</button>
+<div class="links" id="navLinks">
+<a href="index.html">Home</a>
+<a class="active" href="analytics.html">Analytics &amp; BI</a>
+<a href="ai-automation.html">AI Automation</a>
+<a href="index.html#contact">Contact</a>
+</div>
+</nav>
+<header class="page-hero analytics wrap">
+<span class="tag"><span class="rule"></span>Analytics &amp; Business Intelligence</span>
+<h1>Reports and data models built for the people reading them, not just the people who asked for them.</h1>
+<p>Most of this work sits behind an NDA. I can't show live dashboards or reveal the client names. What I can do is walk through exactly what I built, how I built it, and what changed because of it.</p>
+</header>
+<main class="wrap">
+<div class="project">
+<div class="meta"><div class="index">01</div>
+<span class="status confidential">Confidential client engagement</span>
+<span class="timeframe">Jun 2026 — Present</span>
+<div class="stack">
+<span>Power BI</span><span>Snowflake</span><span>Sigma</span><span>Domo</span><span>dbt</span><span>Git</span><span>Streamlit</span>
+</div>
+</div>
+<div>
+<h3>BI delivery for a global enterprise client</h3>
+<div class="case-steps"><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">The problem</div>
+<p>The client's global BI team needed dashboards stakeholders could actually act on, but requests were mostly arriving secondhand rather than gathered directly. Two specific workflows were eating disproportionate time: a monthly report that took about two weeks to put together, and a scheduling metric that only surfaced once someone had already noticed something was wrong.</p>
+</div></div><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">How I approached it</div>
+<p>I embedded with the client's global BI team, working directly with the Director of Global BI, and made a point of sitting in the stakeholder meetings myself instead of working off a handed-down spec. Data flows through a medallion architecture in Snowflake, with dbt handling transformation and Git version control gating every promotion between layers, so nothing reaches a dashboard without another BI team signing off first. On top of that foundation, I built two AI agents: one to fully automate the two-week report, and one to flag the scheduling metric (tracked internally as NBOT) in real time instead of waiting on a manual Power BI pull. I also shipped a Streamlit tool so end users could generate and adjust their own reports without routing every variation back through the BI team.</p>
+</div></div><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">Result</div>
+<p class="outcome">The monthly report cycle dropped from about two weeks to a few minutes, a reduction of over 99%. The scheduling issue that used to surface after the fact now gets flagged as it happens, and self-service reporting cut down the volume of one-off requests reaching the BI team directly.</p>
+</div></div></div>
+
+
+</div>
+</div>
+<div class="project">
+<div class="meta"><div class="index">02</div>
+<span class="status production">Production</span>
+<span class="timeframe">Dec 2024 — Jun 2025</span>
+<div class="stack">
+<span>Azure Data Factory</span><span>Databricks</span><span>SQL</span><span>Medallion architecture</span><span>Git</span><span>Power BI</span><span>PowerPoint</span><span>Python</span>
+</div>
+</div>
+<div>
+<h3>Enterprise data warehouse for research facilities</h3>
+<div class="case-steps"><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">The problem</div>
+<p>Data lived across more than 10 disconnected source systems with no single governed structure. Answering even a basic cross-system question meant reconciling data by hand each time, and historical changes weren't being captured, only the latest state, so nothing could be traced back over time.</p>
+</div></div><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">How I approached it</div>
+<p>I designed a Bronze-Silver-Gold medallion warehouse to consolidate every source into one governed structure, and built the ETL pipelines in Azure Data Factory and Databricks, backed by SQL stored procedures. I implemented slowly changing dimensions so every historical change to the data gets captured instead of overwritten, layered in a simulated real-time streaming pipeline to support organism tracking for the research team, and put automated validation checks across the pipeline to catch issues before they reached a report.</p>
+</div></div><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">Result</div>
+<p class="outcome">Over 99.9% pipeline uptime, and a data model where historical changes are preserved and queryable instead of lost the moment new data lands.</p>
+</div></div></div>
+
+
+</div>
+</div>
+<div class="project">
+<div class="meta"><div class="index">03</div>
+<span class="status production">Production</span>
+<span class="timeframe">2025</span>
+<div class="stack">
+<span>Azure Event Hubs</span><span>Databricks</span><span>Delta Lake</span><span>Power BI</span><span>SQL</span><span>Python</span>
+</div>
+</div>
+<div>
+<h3>Lambda architecture for Nigerian weather &amp; traffic data</h3>
+<div class="case-steps"><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">The problem</div>
+<p>Local authorities were making decisions off after-the-fact reports. Batch data from government sources arrived too slowly to be useful for anything happening in the moment, but a purely real-time system on its own wouldn't preserve the historical batch data needed for trend analysis.</p>
+</div></div><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">How I approached it</div>
+<p>I built a Lambda architecture combining both layers: a batch layer ingesting government source data, and a real-time layer processing live public API feeds through Azure Event Hubs and Databricks Structured Streaming into Delta Lake. That gave the system both the completeness of batch and the immediacy of streaming in one place. Power BI sat on top for the trend view authorities actually used day to day.</p>
+</div></div><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">Result</div>
+<p class="outcome">Over 2 million streaming events processed daily, under a minute of latency from event to insight, and a 60% improvement in local operational planning once authorities had predictive alerts instead of after-the-fact reports.</p>
+</div></div></div>
+
+
+</div>
+</div>
+<div class="project">
+<div class="meta"><div class="index">04</div>
+<span class="status production">Production</span>
+<span class="timeframe">2025</span>
+<div class="stack">
+<span>SQL</span><span>Power BI</span><span>Segmentation</span>
+</div>
+</div>
+<div>
+<h3>Customer lifetime value &amp; churn analytics</h3>
+<div class="case-steps"><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">The problem</div>
+<p>Retention strategy was being built off a blended, average view of the customer base, which meant effort wasn't targeted at the segments actually worth saving or most at risk of leaving.</p>
+</div></div><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">How I approached it</div>
+<p>I segmented over 20,000 customers by behavior and value using SQL, then built executive scorecards in Power BI tracking retention KPIs, satisfaction trends, and service-channel performance, so senior stakeholders could see exactly where to focus instead of working off one blended number.</p>
+</div></div><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">Result</div>
+<p class="outcome">A 15% lift in retention once the scorecards pointed the team at specific, targetable segments.</p>
+</div></div></div>
+
+
+</div>
+</div>
+<div class="project">
+<div class="meta"><div class="index">05</div>
+<span class="status production">Production</span>
+<span class="timeframe">2026</span>
+<div class="stack">
+<span>Snowflake</span><span>SQL views</span><span>Data modeling</span>
+</div>
+</div>
+<div>
+<h3>Breaking down a 13-table join</h3>
+<div class="case-steps"><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">The problem</div>
+<p>I inherited a reporting query that joined 13 tables directly out of the staging layer in a single pass. It was technically correct but slow, and dense enough that nobody besides the person who wrote it wanted to touch it, which meant every new reporting need risked re-deriving the same logic from scratch instead of reusing it.</p>
+</div></div><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">How I approached it</div>
+<p>I rebuilt the monolithic join as a set of reusable fact and dimension views in Snowflake, so the logic that used to live in one dense query now lives in named, purpose-built pieces that map to how the business actually thinks about the data, facts and dimensions, rather than a wall of raw joins.</p>
+</div></div><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">Result</div>
+<p class="outcome">Faster queries, and dimension views that now get reused across other fact tables instead of every new report re-deriving the same joins from scratch.</p>
+</div></div></div>
+
+
+</div>
+</div>
+<div class="project">
+<div class="meta"><div class="index">06</div>
+<span class="status production">Analysis</span>
+<span class="timeframe">2025</span>
+<div class="stack">
+<span>SQL</span><span>Power Automate</span><span>Time series</span>
+</div>
+</div>
+<div>
+<h3>Stock market trend analysis &amp; automation scoping</h3>
+<div class="case-steps"><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">The problem</div>
+<p>Analyzing historical and intraday stock data for price trends, volume spikes, and sector performance was a manual process. A broader effort to automate African stock market data processing was also blocked by source exchanges still publishing in legacy <code>.xls</code> formats that don't fit cleanly into a pure cloud pipeline.</p>
+</div></div><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">How I approached it</div>
+<p>I ran the trend analysis directly in SQL to surface price movement, volume, and sector patterns. For the broader automation effort, I scoped the problem through detailed business analysis and proposed a hybrid cloud/desktop architecture specifically to handle the legacy <code>.xls</code> requirement, instead of forcing a cloud-only design the source data couldn't actually support.</p>
+</div></div><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
+<div class="case-label">Result</div>
+<p class="outcome">A scoped, hybrid architecture proposal that accounts for a legacy format constraint a cloud-only approach would have missed.</p>
+</div></div></div>
+
+
+</div>
+</div>
+</main>
+<footer class="wrap" id="contact">
+<div class="foot-grid">
+<div>
+<h2>Want the AI automation side too?</h2>
+<p style="color:var(--ink-soft); max-width:44ch; margin:0;">Agents, document extraction, and orchestration work built on the same instinct: solve it, ship it, make it usable without me.</p>
+</div>
+<div class="contact-links">
+<a href="ai-automation.html">View AI automation work →</a>
+<a href="mailto:atane.favvy1@gmail.com">atane.favvy1@gmail.com</a>
+<a href="https://linkedin.com/in/favour-atane" rel="noopener" target="_blank">linkedin.com/in/favour-atane</a>
+</div>
+</div>
+<p class="copyright" style="margin-top:36px;">© 2026 Favour Osemujiamhe Atane.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

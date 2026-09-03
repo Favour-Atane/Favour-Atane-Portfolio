@@ -1,0 +1,9 @@
+# Local source files (deployable copies live in assets/)
+/*.docx
+/*.pdf
+/favour's picture.jpeg
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,9 @@
+# Dev notes — not part of the published site
+README.md
+SETUP_GUIDE.md
+FINAL_SETUP.md
+
+# Local source files (deployable copies live in assets/)
+*.docx
+/*.pdf
+favour's picture.jpeg
