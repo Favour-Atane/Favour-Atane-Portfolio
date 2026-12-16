@@ -1,0 +1,7 @@
+---
+import Base from '../../../layouts/Base.astro';
+import body from '../../../content/scheduling.html?raw';
+---
+<Base title={"Scheduling data and overtime agent | Favour Atane"} description={"Getting scheduling data out of the workforce system into Snowflake, reshaping it, and putting an agent on top that flags overtime as it happens."} nav="work" id="scheduling">
+  <Fragment set:html={body} />
+</Base>

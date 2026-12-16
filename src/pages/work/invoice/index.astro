@@ -1,0 +1,7 @@
+---
+import Base from '../../../layouts/Base.astro';
+import body from '../../../content/invoice.html?raw';
+---
+<Base title={"Invoice-to-pay automation | Favour Atane"} description={"Matching invoices against purchase orders and goods notes automatically, so people only look at real mismatches."} nav="work" id="invoice">
+  <Fragment set:html={body} />
+</Base>

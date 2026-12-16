@@ -1,0 +1,7 @@
+---
+import Base from '../../../layouts/Base.astro';
+import body from '../../../content/menu-extraction.html?raw';
+---
+<Base title={"Menu extraction pipeline | Favour Atane"} description={"Turning restaurant menus, in any format, into clean rows a sales and reporting team could trust."} nav="work" id="menu-extraction">
+  <Fragment set:html={body} />
+</Base>

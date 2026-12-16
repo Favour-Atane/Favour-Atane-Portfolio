@@ -1,0 +1,9 @@
+---
+import Base from '../../../layouts/Base.astro';
+import raw from '../../../content/plain-ai-day6.html?raw';
+import { addNext } from '../../../lib/plainai.mjs';
+const body = addNext(raw, 6);
+---
+<Base title={"AI, automation or a better spreadsheet? | Favour Atane"} description={"6 min read"} nav="plain-ai" id="plain-ai-day6">
+  <Fragment set:html={body} />
+</Base>

@@ -1,0 +1,7 @@
+---
+import Base from '../../../layouts/Base.astro';
+import body from '../../../content/proposal.html?raw';
+---
+<Base title={"Multi-agent proposal generator | Favour Atane"} description={"A conversation in, a client-ready proposal deck out."} nav="work" id="proposal">
+  <Fragment set:html={body} />
+</Base>

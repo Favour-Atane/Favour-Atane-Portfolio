@@ -1,0 +1,20 @@
+---
+// Pages for Plain AI days added from Medium (Day 7 onwards).
+import Base from '../../../layouts/Base.astro';
+import { NEW, addNext } from '../../../lib/plainai.mjs';
+export function getStaticPaths() {
+  return NEW.map(d => ({ params: { day: `day-${d.day}` }, props: { d } }));
+}
+const { d } = Astro.props;
+const prev = d.day - 1;
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const src = `Also on <a href="${d.medium}" target="_blank" rel="noopener">Medium</a>${d.substack ? ` and <a href="${d.substack}" target="_blank" rel="noopener">Substack</a>` : ''}`;
+const html = addNext(`<div class="ph pah sm"><div class="w"><p class="eb" style="color:#F4B43A"><a href="/plain-ai/">Plain AI</a> / Day ${d.day}</p><h1>${esc(d.title)}</h1><p class="l">${d.min} min read</p>
+</div></div>
+<section class="sec"><div class="w rd"><div class="pv" data-k="read"><article class="art">${d.html}</article></div>
+<div class="epn"><a class="btn sm" href="/plain-ai/day-${prev}/">Day ${prev}</a><span class="mute src">${src}</span><span></span></div></div></section>`, d.day);
+const desc = d.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200);
+---
+<Base title={`${d.title} | Favour Atane`} description={desc} nav="plain-ai" id={`plain-ai-day${d.day}`}>
+  <Fragment set:html={html} />
+</Base>

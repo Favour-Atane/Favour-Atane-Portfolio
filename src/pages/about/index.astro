@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import raw from '../../content/about.html?raw';
+import { existsSync } from 'node:fs';
+// The CV button only shows when public/Favour-Atane-CV.pdf exists, so it is never a dead button.
+const CV = 'public/Favour-Atane-CV.pdf';
+const btn = '<a class="btn p">Download CV</a>';
+const body = existsSync(CV)
+  ? raw.replace(btn, '<a class="btn p" href="/Favour-Atane-CV.pdf" download>Download CV</a>')
+  : raw.replace(btn, '<a class="btn p" href="/contact/">Ask for my CV</a>');
+---
+<Base title={"From a microbiology lab to data, AI and the questions around it. | Favour Atane"} description={"I trained as an environmental microbiologist at the University of Benin, graduating in 2023 with Second Class Upper, and I co-authored a published study from that work. Research taught me to question data before trusting it. I moved into analytics, then data engineering, then AI automation, and thro"} nav="about" id="about">
+  <Fragment set:html={body} />
+</Base>

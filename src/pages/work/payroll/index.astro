@@ -1,0 +1,7 @@
+---
+import Base from '../../../layouts/Base.astro';
+import body from '../../../content/payroll.html?raw';
+---
+<Base title={"Payroll data pipeline for 70,000+ staff | Favour Atane"} description={"Moving payroll and staff data for 70,000+ people into Snowflake every pay week, and making sure nothing wrong reached a report."} nav="work" id="payroll">
+  <Fragment set:html={body} />
+</Base>

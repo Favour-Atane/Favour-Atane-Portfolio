@@ -1,9 +1,8 @@
-# Local source files (deployable copies live in assets/)
-/*.docx
-/*.pdf
-/favour's picture.jpeg
-
-# OS / editor junk
-.DS_Store
-Thumbs.db
-.vscode/
+node_modules/
+dist/
+.astro/
+.env
+# private working files kept in this folder, never published
+*.docx
+Favour_Osemujiamhe_Atane_Resume.pdf
+favour's picture.jpeg

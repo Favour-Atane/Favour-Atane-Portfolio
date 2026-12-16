@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import raw from '../content/home.html?raw';
+import { getVideos, EPISODES } from '../lib/youtube.mjs';
+// The "Latest video" card on the home page follows the newest upload on the channel.
+const [v] = await getVideos();
+let body = raw;
+if (v && !EPISODES[v.id]) {
+  const t = v.title.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  body = raw.replace(/<a class="pfe"[\s\S]*?<\/a>/, `<a class="pfe" href="/plain-ai/?v=watch"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span><small>Latest video</small>${t}</span></a>`);
+}
+---
+<Base title={"Favour Atane | Data and AI specialist, researcher, educator"} description={"I build data and AI systems that take the slow, manual work out of how a business runs, from the first scoping call to handover. I research how AI should be checked before people rely on it, and I teach people to use it well."} nav="home" id="home">
+  <Fragment set:html={body} />
+</Base>

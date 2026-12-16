@@ -1,0 +1,7 @@
+---
+import Base from '../../../layouts/Base.astro';
+import body from '../../../content/career-agent.html?raw';
+---
+<Base title={"Career agent | Favour Atane"} description={"My own agent that searches for jobs every morning, checks whether I'm eligible, scores the fit and prepares a tailored application for my approval."} nav="work" id="career-agent">
+  <Fragment set:html={body} />
+</Base>

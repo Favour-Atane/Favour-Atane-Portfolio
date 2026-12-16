@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import raw from '../../content/plain-ai.html?raw';
+import { getVideos, videoCard, EPISODES } from '../../lib/youtube.mjs';
+import { addRows } from '../../lib/plainai.mjs';
+// Everything on the channel that is not already a Plain AI episode page plays here, newest first.
+const vids = (await getVideos()).filter(v => !EPISODES[v.id]);
+// Replace the whole written "Shorts" box (its own div) so the page structure stays balanced.
+const shorts = /<div class="shorts">[\s\S]*?<\/div><\/div>(?=<\/div><div id="paList">)/;
+const body0 = vids.length
+  ? raw.replace(shorts, `<div class="shorts"><h3>From my YouTube channel</h3><p class="mute">New uploads appear here on their own. Press a video to play it.</p><div class="g3 ytg">${vids.map(videoCard).join('')}</div></div>`)
+  : raw;
+const body = addRows(body0);
+---
+<Base title={"Plain AI | Favour Atane"} description={"One AI idea at a time: what it is, how it works and what it means for us, with real examples from a Nigerian point of view. Read the article or watch the video, right here."} nav="plain-ai" id="plain-ai">
+  <Fragment set:html={body} />
+</Base>

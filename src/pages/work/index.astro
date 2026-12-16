@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import body from '../../content/work.html?raw';
+---
+<Base title={"Systems I've built, from the data up to the agent. | Favour Atane"} description={"Client systems stay private, so every demo runs on sample data and no client is named. Each project says what it really is: production, pilot, proof of concept or personal build."} nav="work" id="work">
+  <Fragment set:html={body} />
+</Base>

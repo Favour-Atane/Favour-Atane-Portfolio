@@ -1,0 +1,7 @@
+---
+import Base from '../../../layouts/Base.astro';
+import body from '../../../content/weather-traffic.html?raw';
+---
+<Base title={"Streaming weather and traffic pipeline | Favour Atane"} description={"One system that keeps live weather and traffic events and the history needed to plan around them."} nav="work" id="weather-traffic">
+  <Fragment set:html={body} />
+</Base>

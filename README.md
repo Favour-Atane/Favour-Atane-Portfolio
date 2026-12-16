@@ -1,44 +1,45 @@
-# Favour Atane — Portfolio
+# Favour Atane portfolio (Astro)
 
-Static site, no build step. Three pages: `index.html` (home), `analytics.html`, `ai-automation.html`, sharing `styles.css` and `script.js`.
+Built 16 Dec 2026 from the approved v9 prototype. Not deployed yet.
 
-## Add your photo
+## Run it on your laptop
+    npm install
+    npm run dev
+Then open http://localhost:4321
 
-Open `index.html` and find this block in the hero:
+## Where things live
+- `src/content/<page>.html`  the words and layout of each page (plain HTML, edit here)
+- `src/pages/`               one file per web address (/, /work/payroll/, /plain-ai/day-3/ ...)
+- `src/layouts/Base.astro`   header, menu, footer, page titles and sharing previews
+- `src/styles/site.css`      all styling
+- `public/site.js`           buttons, demos, read/watch switch, contact form
+- `public/assets/`           photos, videos, logos, one-pager
 
-```html
-<!-- Swap this block for <img src="assets/favour.jpg" alt="Favour Atane"> once a photo is added -->
-<div class="portrait-monogram">FA</div>
-```
+## Contact form
+Paste the Formspree form ID into `FORMSPREE_ID` at the top of `public/site.js`.
+While it is empty the form stays hidden and visitors see the email address instead.
 
-Create an `assets` folder, drop your photo in as `favour.jpg`, and replace the two lines above with:
+## Laptop note
+Windows Smart App Control blocks some native build tools, so this uses Astro 5 with the
+WebAssembly build of Rollup (see "overrides" in package.json). Vercel builds it normally.
 
-```html
-<img src="assets/favour.jpg" alt="Favour Atane">
-```
+## Articles update themselves
+`scripts/sync-plain-ai.mjs` reads the Medium feed. Every post after Day 6 becomes the next day
+(Day 7, Day 8 ...), with its Substack link when the titles match, and is saved in
+`src/data/plain-ai-new.json`. It gets its own page, a row in Plain AI > Read, and a
+"next day" button on the day before. The daily job runs this each morning.
+Run it by hand any time: `node scripts/sync-plain-ai.mjs`.
+To keep a Medium post out of the series, add its ID to `SKIP` in that script.
 
-## Deploy to Vercel
+## Videos update themselves
+`src/lib/youtube.mjs` reads the YouTube channel feed each time the site is built.
+- Home page "Latest video" follows the newest upload.
+- Plain AI > Watch lists every upload that isn't already an episode page, and plays it on the page.
+- `.github/workflows/daily-rebuild.yml` rebuilds the live site every morning (needs the
+  VERCEL_DEPLOY_HOOK secret), so a new upload shows up by the next day with no edits.
+- When a new Plain AI episode gets its own page, add its video ID to `EPISODES` in that file.
+TikTok and Instagram don't offer a free public feed, so those stay as links.
 
-**Option A — no terminal, drag and drop**
-1. Go to vercel.com and sign in (GitHub login is easiest).
-2. Click "Add New… → Project", then choose "Deploy without Git" / drag-and-drop when prompted.
-3. Drag this whole folder in. Vercel detects it as a static site automatically, no config needed.
-
-**Option B — Vercel CLI**
-```
-npm install -g vercel
-cd path/to/this/folder
-vercel
-```
-Follow the prompts (link or create a project, keep defaults). It'll give you a live URL immediately, and a production one after `vercel --prod`.
-
-**Option C — GitHub + Vercel (best for updating later)**
-1. Push this folder to a new GitHub repo.
-2. In Vercel, "Add New… → Project", import that repo.
-3. Framework preset: "Other" (static). No build command needed.
-4. Every push to `main` auto-redeploys.
-
-## Editing content later
-
-- Project write-ups live directly in `analytics.html` and `ai-automation.html` inside `<div class="project">` blocks — copy an existing block and edit the text to add a new project.
-- Colors, fonts, and spacing are all defined once at the top of `styles.css` under `:root`, change a value there and it updates everywhere.
+## Note
+`make_astro.py` (in the prototype folder) was only for the first conversion. Don't re-run it:
+it would overwrite edits made here.

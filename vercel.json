@@ -1,0 +1,12 @@
+{
+  "framework": "astro",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/ai-automation.html", "destination": "/work/", "permanent": true },
+    { "source": "/analytics.html", "destination": "/work/", "permanent": true },
+    { "source": "/assets/resume-:kind.pdf", "destination": "/Favour-Atane-CV.pdf", "permanent": false }
+  ]
+}
