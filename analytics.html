@@ -4,8 +4,16 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Analytics &amp; BI — Favour Atane</title>
+<title>Analytics &amp; BI | Favour Atane</title>
 <meta content="Business intelligence and data analytics projects by Favour Atane: warehouses, streaming pipelines, and stakeholder-facing reporting." name="description"/>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Analytics &amp; BI | Favour Atane">
+<meta property="og:description" content="Warehouses, streaming pipelines and stakeholder reporting by Favour Atane.">
+<meta property="og:url" content="https://favour-atane-portfolio.vercel.app/analytics.html">
+<meta property="og:image" content="https://favour-atane-portfolio.vercel.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link href="styles.css" rel="stylesheet"/>
 </head>
 <body class="theme-analytics"><div class="top-bar"></div>
@@ -28,7 +36,7 @@
 <div class="project">
 <div class="meta"><div class="index">01</div>
 <span class="status confidential">Confidential client engagement</span>
-<span class="timeframe">Jun 2026 — Present</span>
+<span class="timeframe">Jun 2026 to Oct 2026</span>
 <div class="stack">
 <span>Power BI</span><span>Snowflake</span><span>Sigma</span><span>Domo</span><span>dbt</span><span>Git</span><span>Streamlit</span>
 </div>
@@ -52,7 +60,7 @@
 <div class="project">
 <div class="meta"><div class="index">02</div>
 <span class="status production">Production</span>
-<span class="timeframe">Dec 2024 — Jun 2025</span>
+<span class="timeframe">Dec 2024 to Jun 2025</span>
 <div class="stack">
 <span>Azure Data Factory</span><span>Databricks</span><span>SQL</span><span>Medallion architecture</span><span>Git</span><span>Power BI</span><span>PowerPoint</span><span>Python</span>
 </div>
@@ -75,7 +83,7 @@
 </div>
 <div class="project">
 <div class="meta"><div class="index">03</div>
-<span class="status production">Production</span>
+<span class="status personal">Personal project</span>
 <span class="timeframe">2025</span>
 <div class="stack">
 <span>Azure Event Hubs</span><span>Databricks</span><span>Delta Lake</span><span>Power BI</span><span>SQL</span><span>Python</span>
@@ -85,13 +93,13 @@
 <h3>Lambda architecture for Nigerian weather &amp; traffic data</h3>
 <div class="case-steps"><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
 <div class="case-label">The problem</div>
-<p>Local authorities were making decisions off after-the-fact reports. Batch data from government sources arrived too slowly to be useful for anything happening in the moment, but a purely real-time system on its own wouldn't preserve the historical batch data needed for trend analysis.</p>
+<p>Planning around Nigerian weather and traffic usually relies on after-the-fact reports. Batch data from government sources arrives too slowly to help with anything happening in the moment, but a purely real-time system on its own wouldn't keep the historical data needed for trend analysis. I built this personal project on public data to show how both needs can be met in one design.</p>
 </div></div><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
 <div class="case-label">How I approached it</div>
-<p>I built a Lambda architecture combining both layers: a batch layer ingesting government source data, and a real-time layer processing live public API feeds through Azure Event Hubs and Databricks Structured Streaming into Delta Lake. That gave the system both the completeness of batch and the immediacy of streaming in one place. Power BI sat on top for the trend view authorities actually used day to day.</p>
+<p>I built a Lambda architecture combining both layers: a batch layer ingesting government source data, and a real-time layer processing live public API feeds through Azure Event Hubs and Databricks Structured Streaming into Delta Lake. That gave the system both the completeness of batch and the immediacy of streaming in one place. Power BI sat on top for the day-to-day trend view.</p>
 </div></div><div class="case-step"><div class="case-step-marker"><span class="dot"></span></div><div class="case-step-body">
 <div class="case-label">Result</div>
-<p class="outcome">Over 2 million streaming events processed daily, under a minute of latency from event to insight, and a 60% improvement in local operational planning once authorities had predictive alerts instead of after-the-fact reports.</p>
+<p class="outcome">Over 2 million streaming events processed daily, with under a minute of latency from event to insight, and batch history kept alongside for trend analysis.</p>
 </div></div></div>
 
 

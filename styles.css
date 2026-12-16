@@ -153,7 +153,7 @@ code {
 
 /* ---------- Hero ---------- */
 
-.hero { padding: 30px 0 90px; position: relative; }
+.hero { padding-top: 30px; padding-bottom: 90px; position: relative; }
 
 .hero-grid {
   display: grid;
@@ -436,6 +436,7 @@ section { padding: 80px 0; }
 
 .status.production { background: var(--teal-soft); color: var(--teal); }
 .status.confidential { background: #EDE9E2; color: var(--ink-soft); }
+.status.personal { background: var(--amber-soft); color: var(--amber); }
 .status.inprogress { background: var(--amber-soft); color: var(--amber); }
 
 .project .timeframe {
@@ -523,7 +524,7 @@ section { padding: 80px 0; }
 /* ---------- Page intro ---------- */
 
 .page-hero { 
-  padding: 60px 0 40px; 
+  padding-top: 60px; padding-bottom: 40px; 
   position: relative; 
   border-bottom: 1px solid var(--line);
   margin-bottom: 60px;
@@ -562,7 +563,7 @@ section { padding: 80px 0; }
 
 /* ---------- Footer ---------- */
 
-footer { padding: 60px 0 60px; border-top: 1px solid var(--line); margin-top: 40px; }
+footer { padding-top: 60px; padding-bottom: 60px; border-top: 1px solid var(--line); margin-top: 40px; }
 
 footer .foot-grid {
   display: flex;
