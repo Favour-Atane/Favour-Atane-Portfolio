@@ -3,6 +3,14 @@
 export const CHANNEL_ID = 'UCprAPv3ldpQef8f8QbkPBig'; // youtube.com/@Favourthedatagirlie
 // Videos that already have their own Plain AI episode page on this site.
 export const EPISODES = { '_m4DlZB_y7A': 3 };
+// Any upload with "Plain AI Day N" in its title counts as that day's video, so new episodes link up on their own.
+export const dayOf = v => EPISODES[v.id] || +((v.title.match(/plain\s*ai\W*day\s*(\d+)/i) || [])[1] || 0);
+// Day number -> newest video for that day.
+export async function episodeVideos() {
+  const map = {};
+  for (const v of await getVideos()) { const d = dayOf(v); if (d && !map[d]) map[d] = v; }
+  return map;
+}
 // Videos to keep off the site.
 export const HIDE = ['N-8tjz1jAHU']; // 2022 Women Techsters video
 

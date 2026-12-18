@@ -1,6 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import body from '../../../content/plain-ai-day5.html?raw';
+import raw from '../../../content/plain-ai-day5.html?raw';
+import { addWatch } from '../../../lib/plainai.mjs';
+import { episodeVideos } from '../../../lib/youtube.mjs';
+const body = addWatch(raw, 5, (await episodeVideos())[5]);
 ---
 <Base title={"Your AI is not immune to bad actors | Favour Atane"} description={"8 min read"} nav="plain-ai" id="plain-ai-day5">
   <Fragment set:html={body} />

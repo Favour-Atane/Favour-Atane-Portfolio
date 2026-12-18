@@ -14,3 +14,13 @@ export const addNext = (html, day) => {
   const next = NEW.find(d => d.day === day + 1);
   return next ? html.replace(/<span><\/span><\/div><\/div><\/section>\s*$/, `<a class="btn sm" href="/plain-ai/day-${next.day}/">Day ${next.day}</a></div></div></section>`) : html;
 };
+
+// Adds the Read/Watch switch and the video player to a day page that has a video on the channel.
+export const addWatch = (html, day, v) => {
+  if (!v || html.includes('data-k="watch"')) return html;
+  return html
+    .replace(/<p class="l">(\d+) min read<\/p>/, `<p class="l">$1 min read, or watch the video</p>
+<div class="sw epsw" role="tablist" aria-label="Read or watch"><button type="button" role="tab" data-v="read">Read</button><button type="button" role="tab" data-v="watch">Watch</button></div>`)
+    .replace('<div class="epn">', `<div class="pv" data-k="watch" hidden><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="Plain AI Day ${day} video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="mute" style="font-size:14px;margin-top:8px">Or <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">watch on YouTube</a>.</p></div>
+<div class="epn">`);
+};

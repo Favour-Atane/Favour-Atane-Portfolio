@@ -1,6 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import body from '../../../content/plain-ai-day4.html?raw';
+import raw from '../../../content/plain-ai-day4.html?raw';
+import { addWatch } from '../../../lib/plainai.mjs';
+import { episodeVideos } from '../../../lib/youtube.mjs';
+const body = addWatch(raw, 4, (await episodeVideos())[4]);
 ---
 <Base title={"Four things building AI agents taught me that no course did | Favour Atane"} description={"5 min read"} nav="plain-ai" id="plain-ai-day4">
   <Fragment set:html={body} />
