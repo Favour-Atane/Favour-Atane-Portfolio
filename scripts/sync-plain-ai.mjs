@@ -27,5 +27,10 @@ for (const x of items) {
     medium: x.link, substack: sub ? sub.link.split('?')[0] : '', min: Math.max(1, Math.ceil(words / 220)), html: clean(x.html) });
   console.log(`Added Day ${day}: ${x.title}`);
 }
+// Fill in Substack links that were missing when the article was first added.
+for (const d of saved) if (!d.substack) {
+  const sub = subs.find(s => s.t === norm(d.title));
+  if (sub) { d.substack = sub.link.split('?')[0]; console.log(`Added Substack link for Day ${d.day}`); }
+}
 writeFileSync(FILE, JSON.stringify(saved, null, 1) + '\n');
 if (!items.length) console.log('No new articles.');
